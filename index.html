@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 2nd Anniversary 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Telugu:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0a0a1a;
+    --deep: #0f0f2e;
+    --accent: #ffd966;
+    --moon-glow: #fff8dc;
+    --soft: #c9b8e8;
+    --pink: #f4a0b5;
+    --text: #f0e6ff;
+    --dim: #8a7aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--night);
+    font-family: 'Noto Sans Telugu', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Slides container */
+  .slides {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+    text-align: center;
+    gap: 24px;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+  }
+
+  /* Moon SVG */
+  .moon-img {
+    width: 160px;
+    height: 160px;
+    filter: drop-shadow(0 0 40px #ffd96688) drop-shadow(0 0 80px #ffd96644);
+    animation: moonFloat 4s ease-in-out infinite;
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* White circle (plain) */
+  .plain-circle {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 38% 38%, #ffffff, #e0e0e0);
+    border-radius: 50%;
+    box-shadow: 0 0 40px #ffffff44, 0 0 80px #ffffff22;
+    animation: moonFloat 4s ease-in-out infinite;
+  }
+
+  /* Girl image placeholder — cute illustrated style */
+  .girl-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9c6d0, #fde2f3, #c8b6e2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    box-shadow: 0 0 40px #f4a0b588, 0 0 80px #f4a0b544;
+    animation: moonFloat 3.5s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+  .girl-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #f4a0b566;
+    box-shadow: inset 0 0 20px #f4a0b533;
+  }
+
+  /* Typography */
+  .big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 30px #ffd96666;
+  }
+  .big-title.italic { font-style: italic; }
+
+  .sub {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-size: clamp(1.1rem, 4vw, 1.6rem);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0.92;
+  }
+
+  .sub2 {
+    font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+    color: var(--soft);
+    font-weight: 300;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  .highlight {
+    color: var(--pink);
+    font-weight: 600;
+  }
+  .glow {
+    color: var(--accent);
+    text-shadow: 0 0 20px #ffd96699;
+  }
+
+  .script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: var(--pink);
+    text-shadow: 0 0 20px #f4a0b566;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-family: 'Noto Sans Telugu', sans-serif;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    letter-spacing: 0.03em;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 217, 102, 0.18);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 20px #ffd96633;
+  }
+  .nav-btn:disabled {
+    opacity: 0.2;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Dots */
+  .dots {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    transition: all 0.4s;
+  }
+  .dot.active {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    width: 18px;
+    border-radius: 3px;
+  }
+
+  /* Floating hearts */
+  .hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatUp var(--fdur) ease-in var(--fdelay) infinite;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) rotate(var(--rot)); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(calc(var(--rot) + 30deg)); }
+  }
+
+  /* Slide-specific accents */
+  .slide-1 .big-title { font-size: clamp(2.5rem, 9vw, 4rem); }
+  .slide-12 { background: radial-gradient(ellipse at center, #1a0a2e 0%, var(--night) 100%); }
+  .slide-12 .big-title { color: var(--pink); text-shadow: 0 0 30px #f4a0b566; }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.5;
+  }
+
+  /* Tape/note effect for page 10 */
+  .note-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px 32px;
+    max-width: 340px;
+    backdrop-filter: blur(8px);
+  }
+
+  @media (max-width: 480px) {
+    .moon-img { width: 130px; height: 130px; }
+    .plain-circle { width: 120px; height: 120px; }
+    .girl-img { width: 140px; height: 140px; font-size: 66px; }
+    .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Progress dots -->
+<div class="dots" id="dots"></div>
+
+<!-- SLIDES -->
+<div class="slides" id="slides">
+
+  <!-- Slide 1 -->
+  <div class="slide slide-1 active" data-index="0">
+    <div class="big-title">VACHAVA DHAA 👀</div>
+    <div class="divider"></div>
+    <div class="sub">Ni kosame wait chesthunna ...</div>
+    <div class="sub2">Anukunna open chesthav anni 🥺</div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" data-index="1">
+    <div style="display:flex;gap:36px;align-items:center;justify-content:center;flex-wrap:wrap;">
+      <!-- Moon SVG -->
+      <svg class="moon-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonGrad" cx="40%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#fff8dc"/>
+            <stop offset="60%" stop-color="#ffd966"/>
+            <stop offset="100%" stop-color="#e8b84b"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="80" fill="url(#moonGrad)" filter="url(#glow)"/>
+        <circle cx="70" cy="80" r="10" fill="#e8b84b" opacity="0.4"/>
+        <circle cx="120" cy="60" r="7" fill="#d4a030" opacity="0.3"/>
+        <circle cx="135" cy="115" r="12" fill="#e8b84b" opacity="0.35"/>
+        <circle cx="85" cy="130" r="8" fill="#d4a030" opacity="0.25"/>
+        <circle cx="60" cy="115" r="5" fill="#e8b84b" opacity="0.3"/>
+      </svg>
+      <!-- Plain circle -->
+      <div class="plain-circle"></div>
+    </div>
+    <div class="big-title" style="font-size:clamp(1.6rem,6vw,2.4rem);">EE RENDINTLO</div>
+    <div class="sub">Yedhi bagundhii ... 🤔</div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" data-index="2">
+    <svg class="moon-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg2" cx="40%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#fff8dc"/><stop offset="60%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e8b84b"/>
+        </radialGradient>
+        <filter id="glow2"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="100" cy="100" r="80" fill="url(#mg2)" filter="url(#glow2)"/>
+      <circle cx="70" cy="80" r="10" fill="#e8b84b" opacity="0.4"/>
+      <circle cx="120" cy="60" r="7" fill="#d4a030" opacity="0.3"/>
+      <circle cx="135" cy="115" r="12" fill="#e8b84b" opacity="0.35"/>
+    </svg>
+    <div class="big-title glow">THIS ONE KADHA 🌙</div>
+    <div class="sub2">Ipud telisindi right? 😏</div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" data-index="3">
+    <svg class="moon-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg3" cx="40%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#fff8dc"/><stop offset="60%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e8b84b"/>
+        </radialGradient>
+        <filter id="glow3"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="100" cy="100" r="80" fill="url(#mg3)" filter="url(#glow3)"/>
+      <circle cx="70" cy="80" r="10" fill="#e8b84b" opacity="0.4"/>
+      <circle cx="120" cy="60" r="7" fill="#d4a030" opacity="0.3"/>
+      <circle cx="135" cy="115" r="12" fill="#e8b84b" opacity="0.35"/>
+    </svg>
+    <div class="big-title" style="color:var(--pink);">CHII 😤</div>
+    <div class="sub">KANI DHINI MEDHA</div>
+    <div class="sub2">Anni marakalu unnayi 🌑</div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide" data-index="4">
+    <div class="plain-circle"></div>
+    <div class="big-title">DHININI CHUDU 👆</div>
+    <div class="sub">Pure white marakalu em levv</div>
+    <div class="sub2">Clean ga undi right? ✨</div>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide" data-index="5">
+    <svg class="moon-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg4" cx="40%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#fff8dc"/><stop offset="60%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e8b84b"/>
+        </radialGradient>
+        <filter id="glow4"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="100" cy="100" r="80" fill="url(#mg4)" filter="url(#glow4)"/>
+      <circle cx="70" cy="80" r="10" fill="#e8b84b" opacity="0.4"/>
+      <circle cx="120" cy="60" r="7" fill="#d4a030" opacity="0.3"/>
+      <circle cx="135" cy="115" r="12" fill="#e8b84b" opacity="0.35"/>
+    </svg>
+    <div class="big-title">KANI MARAKALU UNNA</div>
+    <div class="sub">Niku edi nachindhaa? 🤍</div>
+    <div class="divider"></div>
+    <div class="sub2"><span class="highlight">EDI PURE WHITE KADHU</span> &amp;<br/>Marakalu unna bagundhi Right ... ✅</div>
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide" data-index="6">
+    <svg class="moon-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg5" cx="40%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#fff8dc"/><stop offset="60%" stop-color="#ffd966"/><stop offset="100%" stop-color="#e8b84b"/>
+        </radialGradient>
+        <filter id="glow5"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="100" cy="100" r="80" fill="url(#mg5)" filter="url(#glow5)"/>
+      <circle cx="70" cy="80" r="10" fill="#e8b84b" opacity="0.4"/>
+      <circle cx="120" cy="60" r="7" fill="#d4a030" opacity="0.3"/>
+      <circle cx="135" cy="115" r="12" fill="#e8b84b" opacity="0.35"/>
+    </svg>
+    <div class="big-title glow">BECAUSE IT'S MOON 🌕</div>
+    <div class="divider"></div>
+    <div class="sub">Marakala valla dhini value thaggadu</div>
+    <div class="sub2">Nuvv kuda same 💛</div>
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide" data-index="7">
+    <div class="girl-img">🥰</div>
+    <div class="big-title" style="color:var(--pink);">NUV KUDA ANTHEY OKK ...</div>
+    <div class="divider"></div>
+    <div class="sub">Ni life lo chinna chinna marakalu</div>
+    <div class="sub2">Nee value ni decide cheyavuu 💜</div>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="slide" data-index="8">
+    <div class="note-box">
+      <div class="sub" style="font-size:clamp(1.1rem,4vw,1.5rem); line-height:2;">
+        Aa marakalu pothey ...<br/>
+        Ante ni problems potheyy 🌿<br/>
+        Ni life kuda baguntundi ...
+      </div>
+    </div>
+    <div class="script">Everything gets better 🌙✨</div>
+  </div>
+
+  <!-- Slide 10 -->
+  <div class="slide" data-index="9">
+    <div class="big-title" style="font-size:clamp(1.8rem,6.5vw,2.8rem);">ARTHAM AYYINDHA HLOO 😌</div>
+    <div class="divider"></div>
+    <div class="sub">Mari endukuu inka</div>
+    <div class="sub" style="color:var(--pink);">face umm ani pettukunnav ... 🥺</div>
+    <div class="sub2">Navvu cheppuu! 😤</div>
+  </div>
+
+  <!-- Slide 11 -->
+  <div class="slide" data-index="10">
+    <div class="big-title" style="font-size:clamp(1.5rem,5.5vw,2.5rem);">NAVVU INKA NENU POVALI ... 💫</div>
+    <div class="big-title italic" style="font-size:clamp(1.4rem,5vw,2.2rem); color:var(--pink);">POYI NINU LOVE CHESKOVALI</div>
+    <div class="divider"></div>
+    <div class="sub">Anthaa set avthundhi</div>
+    <div class="sub2">leh tension padadhuu 💜</div>
+  </div>
+
+  <!-- Slide 12 - Final -->
+  <div class="slide slide-12" data-index="11">
+    <div class="script" style="font-size:clamp(1.3rem,5vw,2rem); color:var(--soft);">ok naa ... 🌙</div>
+    <div class="big-title" style="color:var(--pink); font-size:clamp(2rem,7vw,3rem);">etlu me husband garu 😌💍</div>
+    <div class="divider"></div>
+    <div class="sub2" style="color:var(--accent);">Happy 2nd Anniversary 🎉</div>
+    <div class="script" style="font-size:clamp(1.1rem,4vw,1.5rem);">Love you to the moon & back 🌕❤️</div>
+    <!-- Fireworks text -->
+    <div id="confettiArea" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" disabled>← Back</button>
+  <button class="nav-btn" id="nextBtn">Next →</button>
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${2 + Math.random()*3}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Floating hearts
+  const heartsEl = document.getElementById('hearts');
+  const heartChars = ['💛','🌙','💜','✨','🤍','💫'];
+  for (let i = 0; i < 10; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    h.style.cssText = `
+      left:${5 + Math.random()*90}%;
+      --fdur:${8 + Math.random()*10}s;
+      --fdelay:${Math.random()*10}s;
+      --rot:${Math.random()*40-20}deg;
+      font-size:${14+Math.random()*10}px;
+    `;
+    heartsEl.appendChild(h);
+  }
+
+  // Slides logic
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === total - 1;
+    if (current === total - 1) launchConfetti();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (current < total - 1) goTo(current + 1);
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    if (current > 0) goTo(current - 1);
+  });
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { if (current < total-1) goTo(current+1); }
+    if (e.key === 'ArrowLeft') { if (current > 0) goTo(current-1); }
+  });
+
+  // Touch/swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, {passive:true});
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (dx < -60 && current < total-1) goTo(current+1);
+    if (dx > 60 && current > 0) goTo(current-1);
+  }, {passive:true});
+
+  // Confetti for last slide
+  function launchConfetti() {
+    const area = document.getElementById('confettiArea');
+    area.innerHTML = '';
+    const emojis = ['💛','🌙','💜','✨','🎉','💍','❤️','🌟'];
+    for (let i = 0; i < 30; i++) {
+      const el = document.createElement('div');
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const x = Math.random()*100;
+      const delay = Math.random()*2;
+      const dur = 2 + Math.random()*2;
+      el.style.cssText = `
+        position:absolute;
+        left:${x}%;
+        top:-40px;
+        font-size:${16+Math.random()*14}px;
+        animation: fallDown ${dur}s ease-in ${delay}s forwards;
+        opacity:0;
+      `;
+      area.appendChild(el);
+    }
+  }
+
+  // Inject fallDown keyframe
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fallDown {
+      0% { opacity:1; transform:translateY(0) rotate(0deg); }
+      100% { opacity:0.3; transform:translateY(110vh) rotate(${Math.random()>0.5?'':'-'}360deg); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
